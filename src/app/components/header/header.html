@@ -1,14 +1,23 @@
-<header class="sticky top-0 z-50 bg-white shadow-md">
+<header class="sticky top-0 z-50 bg-[#3d4a3d] shadow-md transition-colors">
   <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+
+    <!-- الشعار (على اليمين) -->
     <div class="flex items-center gap-2">
       <div class="w-10 h-10 rounded-full bg-yellow-500 flex items-center justify-center text-white text-xl font-bold">🥇</div>
-      <span class="text-xl font-bold text-yellow-600">الذهب العُماني</span>
+      <span class="text-xl font-bold text-yellow-400">الذهب العُماني</span>
     </div>
-    <nav class="hidden md:flex gap-6 text-gray-700 font-medium">
-      <a href="#prices" class="hover:text-yellow-600">الأسعار</a>
-      <a href="#calculator" class="hover:text-yellow-600">الحاسبة</a>
-      <a href="#trend" class="hover:text-yellow-600">آخر 30 يوم</a>
+
+    <!-- الروابط (موسطة في المنتصف) -->
+    <nav class="absolute left-1/2 -translate-x-1/2 flex gap-8">
+      <a href="#prices" class="text-white hover:text-yellow-400 font-medium transition">الأسعار</a>
+      <a href="#calculator" class="text-white hover:text-yellow-400 font-medium transition">الحاسبة</a>
+      <a href="#trend" class="text-white hover:text-yellow-400 font-medium transition">آخر 30 يوم</a>
     </nav>
-    <span class="bg-yellow-100 text-yellow-800 text-xs px-3 py-1 rounded-full">بيانات تجريبية</span>
+
+    
+
   </div>
+
+  <!-- شريط سفلي رفيع بلون ذهبي -->
+  <div class="h-1 bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600"></div>
 </header>

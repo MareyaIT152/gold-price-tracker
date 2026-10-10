@@ -7,3 +7,12 @@
 body {
   font-family: 'Tajawal', sans-serif;
 }
+
+/* حل مشكلة الـ Sticky Header مع روابط التنقل */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+html {
+  scroll-behavior: smooth;
+}

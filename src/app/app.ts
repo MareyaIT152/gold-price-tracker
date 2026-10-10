@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HeaderComponent } from './components/header/header';
 import { HeroComponent } from './components/hero/hero';
+import { InvestmentTipsComponent } from './components/investment-tips/investment-tips';
 import { PriceCardComponent } from './components/price-card/price-card';
 import { CalculatorComponent } from './components/calculator/calculator';
 import { TrendChartComponent } from './components/trend-chart/trend-chart';
@@ -16,6 +17,7 @@ import { GoldDataService, KaratPrice } from './services/gold-data';
     CommonModule,
     HeaderComponent,
     HeroComponent,
+    InvestmentTipsComponent,
     PriceCardComponent,
     CalculatorComponent,
     TrendChartComponent,

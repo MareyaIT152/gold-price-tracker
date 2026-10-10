@@ -1,13 +1,97 @@
-<section class="bg-gradient-to-l from-yellow-500 to-yellow-700 text-white py-16">
-  <div class="container mx-auto px-4">
-    <p class="text-sm mb-2 opacity-80">الرئيسية / أسعار الذهب</p>
-    <h1 class="text-4xl md:text-5xl font-bold mb-4">تابع أسعار الذهب في عُمان</h1>
-    <p class="text-lg mb-6 max-w-2xl">أسعار محدثة يومياً لجميع العيارات، مع حاسبة ذكية ورسم بياني لآخر 30 يوم.</p>
-    <span class="bg-white/20 px-4 py-2 rounded-full text-sm">آخر تحديث: اليوم 10:00 صباحاً</span>
-    <div class="mt-8 bg-white/10 p-4 rounded-lg flex flex-wrap gap-4 text-sm">
-      <span>السوق: مسقط</span>
-      <span>العملة: الريال العُماني</span>
-      <span>الحالة: مفتوح</span>
+<section class="relative py-16 overflow-hidden">
+
+  <!-- الخلفية: صورة GOLD -->
+  <div class="absolute inset-0 bg-cover bg-center"
+       style="background-image: url('/GOLD.jpg');">
+  </div>
+
+  <!-- طبقة تفتيح خفيفة فوق الصورة -->
+  <div class="absolute inset-0 bg-gradient-to-b from-white/50 via-white/30 to-white/70"></div>
+
+  <!-- المحتوى الرئيسي -->
+  <div class="relative container mx-auto px-4">
+
+    <!-- حاوية عمودية: العنوان + الوصف + الشارات -->
+    <div class="flex flex-col items-start text-left mb-10">
+
+      <!-- 1. Breadcrumb -->
+      <p class="text-xs mb-2 text-gray-700">
+        الرئيسية / أسعار الذهب
+      </p>
+
+      <!-- 2. العنوان الرئيسي -->
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3">
+        تابع أسعار الذهب في <span class="text-yellow-700">عُمان</span>
+      </h1>
+
+      <!-- 3. الوصف التعريفي -->
+      <p class="text-sm md:text-base text-gray-700 mb-4 max-w-2xl">
+        أسعار محدثة يوميًا لجميع العيارات، مع حاسبة ذكية ورسم بياني لآخر 30 يوم.
+      </p>
+
+      <!-- 4. آخر تحديث + الحالة (بدون أيقونات) -->
+      <div class="flex flex-wrap gap-3 mb-2">
+        <span class="bg-white/80 backdrop-blur-sm border border-gray-200 rounded-full px-4 py-1 text-xs text-gray-700 shadow-sm">
+          آخر تحديث: اليوم 10:00 صباحًا
+        </span>
+        <span class="bg-white/80 backdrop-blur-sm border border-gray-200 rounded-full px-4 py-1 text-xs text-gray-700 shadow-sm">
+          الحالة: مفتوح
+        </span>
+      </div>
+
+    </div>
+
+    <!-- البطاقات الأربع -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">
+
+      <!-- البطاقة 1: معلومات السوق -->
+      <div class="bg-white/70 backdrop-blur-md p-5 rounded-2xl shadow-lg border border-white/80 hover:shadow-xl transition">
+        <p class="text-sm font-semibold text-gray-700 mb-3 text-right">معلومات السوق</p>
+        <div class="text-right space-y-1">
+          <p class="font-bold text-gray-900 text-sm">السوق: مسقط</p>
+          <p class="font-bold text-gray-900 text-sm">العملة: الريال العُماني</p>
+        </div>
+      </div>
+
+      <!-- البطاقة 2: الأدوات الذكية -->
+      <div class="bg-white/70 backdrop-blur-md p-5 rounded-2xl shadow-lg border border-white/80 hover:shadow-xl transition">
+        <p class="text-sm font-semibold text-gray-700 mb-3 text-right">الأدوات الذكية</p>
+        <a href="#calculator" class="block text-right text-sm font-medium text-gray-800 hover:text-yellow-700 transition mb-2">
+          الحاسبة الذكية
+        </a>
+        <a href="#trend" class="block text-right text-sm font-medium text-gray-800 hover:text-yellow-700 transition">
+          الرسوم البيانية التاريخية
+        </a>
+      </div>
+
+      <!-- البطاقة 3: مؤشرات اليوم -->
+      <div class="bg-white/70 backdrop-blur-md p-5 rounded-2xl shadow-lg border border-white/80 hover:shadow-xl transition">
+        <p class="text-sm font-semibold text-gray-700 mb-3 text-right">مؤشرات اليوم</p>
+
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-green-600 font-bold">▲</span>
+          <span class="font-bold text-gray-900 text-sm mr-auto ml-2">24K</span>
+          <span class="font-bold text-gray-900 text-sm">34.00</span>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-red-500 font-bold">▼</span>
+          <span class="font-bold text-gray-900 text-sm mr-auto ml-2">22K</span>
+          <span class="font-bold text-gray-900 text-sm">31.20</span>
+        </div>
+        <p class="text-xs text-gray-500 text-left mt-2">ر.ع/جرام</p>
+      </div>
+
+      <!-- البطاقة 4: سعر الذهب الحالي -->
+      <div class="bg-white/70 backdrop-blur-md p-5 rounded-2xl shadow-lg border border-white/80 hover:shadow-xl transition">
+        <p class="text-sm font-semibold text-gray-700 mb-3 text-right">سعر الذهب الحالي</p>
+        <div class="text-right">
+          <p class="text-2xl font-extrabold text-yellow-700 mb-1">29.80</p>
+          <p class="text-xs text-gray-500 mb-2">ر.ع/جرام — 21K</p>
+          <p class="text-xs text-green-600 font-medium">▲ +0.85% اليوم</p>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
