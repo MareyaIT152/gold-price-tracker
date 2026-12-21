@@ -1,8 +1,9 @@
 ﻿{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "https://omanigold.runasp.net/api/$1"
+      "source": "/api/:path*",
+      "destination": "https://omanigold.runasp.net/api/:path*"
     },
     {
       "source": "/(.*)",
