@@ -1,29 +1,192 @@
-<section id="history" class="py-12 bg-white scroll-mt-20">
-  <div class="container mx-auto px-4">
-    <h2 class="text-3xl font-bold text-center mb-8">سجل الأسعار آخر 30 يوم</h2>
 
-    <div class="overflow-x-auto shadow rounded-lg">
-      <table class="min-w-full bg-white">
-        <thead class="bg-yellow-600 text-white">
-          <tr>
-            <th class="py-3 px-4 text-right">التاريخ</th>
-            <th class="py-3 px-4 text-right">18K</th>
-            <th class="py-3 px-4 text-right">21K</th>
-            <th class="py-3 px-4 text-right">22K</th>
-            <th class="py-3 px-4 text-right">24K</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let row of history; let i = index"
-              [class.bg-gray-50]="i % 2 === 0">
-            <td class="py-2 px-4 border-b">{{ row.date }}</td>
-            <td class="py-2 px-4 border-b">{{ row.k18 }}</td>
-            <td class="py-2 px-4 border-b">{{ row.k21 }}</td>
-            <td class="py-2 px-4 border-b">{{ row.k22 }}</td>
-            <td class="py-2 px-4 border-b">{{ row.k24 }}</td>
-          </tr>
-        </tbody>
-      </table>
+<section
+  id="history"
+  class="market-history"
+  dir="rtl">
+
+  <div class="market-history__container">
+
+    <div class="market-history__heading">
+
+      <span class="market-history__eyebrow">
+        <span>✧</span>
+        سجل أسعار الذهب
+      </span>
+
+      <h2 class="market-history__title">
+        تابع أسعار الذهب
+        <span>التاريخية</span>
+      </h2>
+
+      <p class="market-history__description">
+        استعرض سجل أسعار الذهب لمختلف العيارات، وقارن التغيرات خلال الأيام السابقة.
+      </p>
+
+      <span class="market-history__demo-badge">
+        بيانات تجريبية
+      </span>
+
+      <button
+        *ngIf="voiceEnabled"
+        type="button"
+        class="market-history__reading-button"
+        (click)="toggleReading()"
+        [attr.aria-label]="isHistoryReading ? 'إيقاف القراءة' : 'اقرأ هذا القسم'">
+
+        <svg
+          *ngIf="!isHistoryReading"
+          xmlns="http://www.w3.org/2000/svg"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true">
+
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+
+        <svg
+          *ngIf="isHistoryReading"
+          xmlns="http://www.w3.org/2000/svg"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true">
+
+          <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+        </svg>
+
+        <span>
+          {{ isHistoryReading ? 'إيقاف القراءة' : 'اقرأ هذا القسم' }}
+        </span>
+
+      </button>
+
     </div>
+
+    <div class="market-history__panel">
+
+      <div class="market-history__panel-header">
+
+        <div>
+          <h3>سجل الأسعار اليومي</h3>
+          <p>أسعار جرام الذهب حسب العيار</p>
+        </div>
+
+        <div class="market-history__count">
+          <strong>{{ history.length }}</strong>
+          <span>عدد السجلات</span>
+        </div>
+
+      </div>
+
+      <div
+        *ngIf="history.length > 0; else emptyHistory"
+        class="market-history__table-wrapper">
+
+        <table class="market-history__table">
+
+          <thead>
+            <tr>
+              <th scope="col">التاريخ</th>
+
+              <th scope="col">
+                <span class="market-history__karat market-history__karat--18">18K</span>
+              </th>
+
+              <th scope="col">
+                <span class="market-history__karat market-history__karat--21">21K</span>
+              </th>
+
+              <th scope="col">
+                <span class="market-history__karat market-history__karat--22">22K</span>
+              </th>
+
+              <th scope="col">
+                <span class="market-history__karat market-history__karat--24">24K</span>
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr
+              *ngFor="let row of history; let i = index"
+              [class.market-history__row--alternate]="i % 2 === 0">
+
+              <td class="market-history__date">
+                <span class="market-history__date-icon">◷</span>
+                {{ row.date | date:'dd/MM/yyyy':'UTC' }}
+              </td>
+
+              <td>
+                <span class="market-history__price market-history__price--18">
+                  {{ row.k18 | number:'1.2-2' }}
+                </span>
+              </td>
+
+              <td>
+                <span class="market-history__price market-history__price--featured market-history__price--21">
+                  {{ row.k21 | number:'1.2-2' }}
+                </span>
+              </td>
+
+              <td>
+                <span class="market-history__price market-history__price--22">
+                  {{ row.k22 | number:'1.2-2' }}
+                </span>
+              </td>
+
+              <td>
+                <span class="market-history__price market-history__price--gold market-history__price--24">
+                  {{ row.k24 | number:'1.2-2' }}
+                </span>
+              </td>
+
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <ng-template #emptyHistory>
+        <div class="market-history__empty">
+          لا توجد بيانات تاريخية متاحة حاليًا.
+        </div>
+      </ng-template>
+
+      <div class="market-history__panel-footer">
+
+        <span>
+          جميع الأسعار بالريال العُماني لكل جرام.
+        </span>
+
+        <span class="market-history__footer-status">
+          <span></span>
+          بيانات تجريبية
+        </span>
+
+      </div>
+
+    </div>
+
+    <div class="market-history__disclaimer">
+
+      <span>ⓘ</span>
+
+      <p>
+        الأسعار المعروضة في السجل بيانات تجريبية لأغراض العرض والتوضيح، ولا تمثل بالضرورة أسعار السوق الفعلية.
+      </p>
+
+    </div>
+
   </div>
+
 </section>

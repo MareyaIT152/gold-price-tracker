@@ -1,32 +1,323 @@
-<section id="calculator" class="py-12 bg-white scroll-mt-20">
-  <div class="container mx-auto px-4 max-w-2xl">
-    <h2 class="text-3xl font-bold text-center mb-8">حاسبة الذهب</h2>
 
-    <div class="bg-gray-50 p-6 rounded-xl shadow-inner">
-      <div class="mb-4">
-        <label class="block text-gray-700 mb-2">اختر العيار</label>
-        <select [(ngModel)]="selectedKarat" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-yellow-500">
-          <option *ngFor="let k of karats" [value]="k">{{ k }}</option>
-        </select>
-      </div>
+<section id="calculator" class="gold-calculator" dir="rtl">
 
-      <div class="mb-4">
-        <label class="block text-gray-700 mb-2">الوزن (جرام)</label>
-        <input type="number" [(ngModel)]="weight" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-yellow-500" placeholder="أدخل الوزن">
-      </div>
+  <div class="gold-calculator__container">
 
-      <button (click)="calculate()" class="w-full bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-3 rounded-lg transition">
-        احسب
+    <!-- Section heading -->
+    <div class="gold-calculator__heading">
+
+      <span class="gold-calculator__eyebrow">
+        <span class="gold-calculator__eyebrow-icon">✧</span>
+        أداة حساب ذكية
+      </span>
+
+      <h2 class="gold-calculator__title">
+        حاسبة <span>الذهب</span>
+      </h2>
+
+      <p class="gold-calculator__description">
+        احسب القيمة التقديرية لذهبك بسهولة، حسب العيار والوزن
+        وبالاعتماد على الأسعار المتاحة في المنصة.
+      </p>
+
+      <!-- Section reading button -->
+      <button
+        type="button"
+        class="gold-calculator__eyebrow"
+        style="font-family: inherit; cursor: pointer;"
+        [disabled]="!voiceEnabled"
+        [attr.aria-disabled]="!voiceEnabled"
+        [attr.aria-pressed]="isCalculatorReading"
+        (click)="toggleReading()">
+
+        <!-- Speaker Icon -->
+        <svg
+          *ngIf="!isCalculatorReading"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+          focusable="false">
+
+          <path
+            d="M11 5L6 9H3V15H6L11 19V5Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+
+          <path
+            d="M15.5 8.5C17.5 10.5 17.5 13.5 15.5 15.5"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"/>
+
+          <path
+            d="M18.5 5.5C22.5 9.5 22.5 14.5 18.5 18.5"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"/>
+
+        </svg>
+
+        <!-- Stop Icon -->
+        <svg
+          *ngIf="isCalculatorReading"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+          focusable="false">
+
+          <rect
+            x="6"
+            y="6"
+            width="12"
+            height="12"
+            rx="2"
+            fill="currentColor"/>
+
+        </svg>
+
+        {{ isCalculatorReading ? 'إيقاف القراءة' : 'اقرأ هذا القسم' }}
+
       </button>
 
-      <div *ngIf="result !== null" class="mt-6 p-4 bg-yellow-100 border border-yellow-400 rounded-lg text-center">
-        <p class="text-gray-700">القيمة التقديرية:</p>
-        <p class="text-3xl font-bold text-yellow-800">{{ result }} ر.ع</p>
+      <p
+        class="gold-calculator__description"
+        *ngIf="!voiceEnabled">
+        لتفعيل القراءة الصوتية، افتح إعدادات إمكانية الوصول.
+      </p>
+
+    </div>
+
+    <!-- Calculator layout -->
+    <div class="gold-calculator__layout">
+
+      <!-- Form panel -->
+      <div class="gold-calculator__form-panel">
+
+        <div class="gold-calculator__panel-heading">
+
+          <div class="gold-calculator__heading-icon">
+            ◈
+          </div>
+
+          <div>
+            <h3>تفاصيل الذهب</h3>
+            <p>أدخل بيانات الذهب المراد حساب قيمته</p>
+          </div>
+
+        </div>
+
+        <!-- Loading state -->
+        <div
+          *ngIf="loading"
+          class="gold-calculator__notice gold-calculator__notice--loading">
+          <span class="gold-calculator__notice-dot"></span>
+          جارٍ تحميل أسعار الذهب...
+        </div>
+
+        <!-- Error state -->
+        <div
+          *ngIf="!loading && error"
+          class="gold-calculator__notice gold-calculator__notice--error">
+          تعذر الاتصال بخادم الأسعار. يرجى المحاولة لاحقًا.
+        </div>
+
+        <!-- No prices state -->
+        <div
+          *ngIf="!loading && !error && !pricesAvailable"
+          class="gold-calculator__notice gold-calculator__notice--warning">
+          لا توجد أسعار متاحة حاليًا.
+        </div>
+
+        <!-- Karat selection -->
+        <div class="gold-calculator__field">
+
+          <label for="gold-karat" class="gold-calculator__label">
+            عيار الذهب
+          </label>
+
+          <div class="gold-calculator__input-wrapper">
+
+            <span class="gold-calculator__input-icon">
+              ◈
+            </span>
+
+            <select
+              id="gold-karat"
+              name="goldKarat"
+              [(ngModel)]="selectedKarat"
+              class="gold-calculator__control"
+              [disabled]="loading || error || !pricesAvailable">
+
+              <option *ngFor="let k of karats" [value]="k">
+                {{ k }}
+              </option>
+
+            </select>
+
+          </div>
+
+          <p class="gold-calculator__hint">
+            اختر عيار الذهب الذي ترغب في حساب قيمته.
+          </p>
+
+        </div>
+
+        <!-- Weight input -->
+        <div class="gold-calculator__field">
+
+          <label for="gold-weight" class="gold-calculator__label">
+            وزن الذهب
+          </label>
+
+          <div class="gold-calculator__input-wrapper">
+
+            <span class="gold-calculator__input-icon">
+              ⚖
+            </span>
+
+            <input
+              id="gold-weight"
+              name="goldWeight"
+              type="number"
+              [(ngModel)]="weight"
+              min="0"
+              step="any"
+              class="gold-calculator__control"
+              placeholder="مثال: 5"
+              [disabled]="loading || error || !pricesAvailable">
+
+            <span class="gold-calculator__input-unit">
+              جرام
+            </span>
+
+          </div>
+
+          <p class="gold-calculator__hint">
+            أدخل الوزن بالجرام لحساب القيمة التقديرية.
+          </p>
+
+        </div>
+
+        <!-- Calculate button -->
+        <button
+          type="button"
+          (click)="calculate()"
+          [disabled]="loading || error || !pricesAvailable || weight <= 0"
+          class="gold-calculator__button">
+
+          <span>احسب قيمة الذهب</span>
+          <span class="gold-calculator__button-arrow">←</span>
+
+        </button>
+
+        <div class="gold-calculator__secure-note">
+          <span>✦</span>
+          الحساب يعتمد على السعر المتاح لكل جرام.
+        </div>
+
       </div>
 
-      <div *ngIf="result === null" class="mt-6 p-4 bg-gray-100 rounded-lg text-center text-gray-500">
-        <p>أدخل الوزن واضغط احسب لعرض النتيجة</p>
+      <!-- Result panel -->
+      <div class="gold-calculator__result-panel">
+
+        <div class="gold-calculator__result-decoration"></div>
+
+        <div class="gold-calculator__result-content">
+
+          <div class="gold-calculator__result-top">
+
+            <span class="gold-calculator__result-label">
+              النتيجة التقديرية
+            </span>
+
+            <span class="gold-calculator__result-icon">
+              ✧
+            </span>
+
+          </div>
+
+          <!-- Successful calculation -->
+          <div
+            *ngIf="result !== null"
+            class="gold-calculator__result-value"
+            aria-live="polite">
+
+            <span class="gold-calculator__result-number">
+              {{ result | number:'1.2-2' }}
+            </span>
+
+            <span class="gold-calculator__result-currency">
+              ر.ع
+            </span>
+
+          </div>
+
+          <!-- Empty result -->
+          <div
+            *ngIf="result === null"
+            class="gold-calculator__empty-result">
+
+            <span class="gold-calculator__empty-icon">
+              ◈
+            </span>
+
+            <p>ستظهر قيمة الذهب هنا</p>
+
+            <span>أدخل الوزن والعيار ثم اضغط على زر الحساب.</span>
+
+          </div>
+
+          <!-- Result details -->
+          <div
+            *ngIf="result !== null"
+            class="gold-calculator__result-details">
+
+            <div class="gold-calculator__detail-row">
+              <span>عيار الذهب</span>
+              <strong>{{ selectedKarat }}</strong>
+            </div>
+
+            <div class="gold-calculator__detail-row">
+              <span>الوزن</span>
+              <strong>{{ weight }} جرام</strong>
+            </div>
+
+            <div class="gold-calculator__detail-row">
+              <span>قيمة الذهب</span>
+              <strong>{{ result | number:'1.2-2' }} ر.ع</strong>
+            </div>
+
+          </div>
+
+          <div class="gold-calculator__result-footer">
+
+            <span class="gold-calculator__footer-dot"></span>
+
+            <span>العملة: الريال العُماني</span>
+
+          </div>
+
+        </div>
+
       </div>
+
     </div>
+
+    <!-- Bottom information -->
+    <div class="gold-calculator__disclaimer">
+      <span>ⓘ</span>
+      القيمة المعروضة تقديرية حسب أسعار الجرام المتاحة، ولا تشمل
+      المصنعية أو الضرائب أو أي رسوم إضافية.
+    </div>
+
   </div>
+
 </section>

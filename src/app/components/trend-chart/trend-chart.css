@@ -1,0 +1,586 @@
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.market-trend {
+  padding: var(--section-space-block, 40px) 0;
+  background: #f4f6f9;
+  color: #172a43;
+}
+
+.market-trend__container {
+  width: var(--container-width, calc(100% - 40px));
+  max-width: var(--content-max-width, 1320px);
+  margin-inline: auto;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Heading */
+
+.market-trend__heading {
+  text-align: center;
+  margin-bottom: var(--space-6, 25px);
+}
+
+.market-trend__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  padding: 7px 14px;
+  margin-bottom: 12px;
+  color: #a17b32;
+  background: #f8f0dd;
+  border: 1px solid rgba(190, 151, 64, 0.19);
+  border-radius: 30px;
+  font-size: var(--font-size-xs, 1rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.market-trend__eyebrow span {
+  font-size: 1.125rem;
+}
+
+.market-trend__title {
+  margin: 0;
+  color: #172a43;
+  font-size: clamp(1.75rem, 3.5vw, 2.125rem);
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.market-trend__title span {
+  color: #ad873c;
+}
+
+.market-trend__description {
+  margin: 9px 0 12px;
+  color: #7b899c;
+  font-size: var(--font-size-base, 1.125rem);
+  line-height: 1.9;
+}
+
+/* Heading actions */
+
+.market-trend__heading-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.market-trend__demo-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  margin: 0;
+  color: #8a6b2d;
+  background: #fbf4e4;
+  border: 1px solid #eddfbd;
+  border-radius: 30px;
+  font-size: var(--font-size-xs, 1rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.market-trend__reading-button {
+  justify-content: center;
+  padding: 6px 12px;
+  margin: 0;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: var(--font-size-xs, 1rem);
+  line-height: 1.5;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.market-trend__reading-button svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+.market-trend__reading-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Karat controls */
+
+.market-trend__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3, 12px);
+  margin-bottom: 18px;
+}
+
+.market-trend__controls-label {
+  color: #69798e;
+  font-size: var(--font-size-sm, 1rem);
+  font-weight: 700;
+}
+
+.market-trend__karats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2, 8px);
+}
+
+.market-trend__karat-button {
+  min-width: 58px;
+  min-height: 44px;
+  padding: 9px 14px;
+  color: #607087;
+  background: #ffffff;
+  border: 1px solid #e2e7ee;
+  border-radius: var(--radius-md, 8px);
+  font-family: inherit;
+  font-size: var(--font-size-sm, 1rem);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.market-trend__karat-button:hover {
+  border-color: #c6a45b;
+  transform: translateY(-2px);
+}
+
+.market-trend__karat-button.active {
+  color: #ffffff;
+  background: #1c304b;
+  border-color: #1c304b;
+  box-shadow: 0 4px 11px rgba(28, 48, 75, 0.14);
+}
+
+.market-trend__karat-button:focus-visible {
+  outline: 3px solid rgba(198, 164, 91, 0.55);
+  outline-offset: 3px;
+}
+
+/* Statistics */
+
+.market-trend__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--card-gap, 16px);
+  margin-bottom: var(--space-5, 20px);
+}
+
+.trend-stat {
+  min-width: 0;
+  padding: var(--space-5, 20px);
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: var(--radius-lg, 13px);
+  box-shadow: 0 5px 17px rgba(23, 42, 67, 0.035);
+}
+
+.trend-stat--current {
+  border-top: 3px solid #c2a052;
+}
+
+.trend-stat__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+  color: #7a899d;
+  font-size: var(--font-size-sm, 1rem);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.trend-stat__icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a47e35;
+  background: #f8f1df;
+  border-radius: 9px;
+  font-size: 1.125rem;
+}
+
+.trend-stat__icon--green {
+  color: #178b70;
+  background: #eaf6f1;
+}
+
+.trend-stat__icon--red {
+  color: #c35b5b;
+  background: #fff0ef;
+}
+
+.trend-stat__value {
+  display: block;
+  margin: 12px 0 6px;
+  color: #203650;
+  font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.trend-stat__value--green {
+  color: #178b70;
+}
+
+.trend-stat__value--red {
+  color: #c35b5b;
+}
+
+.trend-stat__footer {
+  display: block;
+  color: #98a3b1;
+  font-size: var(--font-size-xs, 1rem);
+  line-height: 1.6;
+}
+
+/* Chart panel */
+
+.market-trend__chart-panel {
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: var(--radius-xl, 16px);
+  box-shadow: 0 8px 25px rgba(23, 42, 67, 0.045);
+}
+
+.market-trend__chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3, 12px);
+  margin-bottom: 13px;
+}
+
+.market-trend__chart-header h3 {
+  margin: 0;
+  color: #263c56;
+  font-size: var(--font-size-lg, 1.25rem);
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.market-trend__chart-header p {
+  margin: 5px 0 0;
+  color: #99a4b2;
+  font-size: var(--font-size-xs, 1rem);
+  line-height: 1.6;
+}
+
+.market-trend__period {
+  padding: 7px 12px;
+  color: #92702d;
+  background: #faf4e6;
+  border-radius: 20px;
+  font-size: var(--font-size-xs, 1rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* SVG chart */
+
+.market-trend__chart-scroll {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.market-trend__svg {
+  display: block;
+  width: 100%;
+  min-width: 500px;
+  height: 250px;
+  overflow: visible;
+}
+
+.market-trend__grid line {
+  stroke: #e9edf2;
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+}
+
+.market-trend__last-point {
+  stroke: rgba(194, 160, 82, 0.20);
+  stroke-width: 7px;
+}
+
+/* Axis */
+
+.market-trend__chart-axis {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+  padding-top: 10px;
+  color: #98a3b1;
+  font-size: var(--font-size-xs, 1rem);
+  line-height: 1.6;
+}
+
+/* Summary */
+
+.market-trend__summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--card-gap, 16px);
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #edf0f4;
+}
+
+.market-trend__summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.market-trend__summary-label {
+  color: #8996a7;
+  font-size: var(--font-size-xs, 1rem);
+  line-height: 1.6;
+}
+
+.market-trend__summary strong {
+  color: #293f59;
+  font-size: var(--font-size-sm, 1rem);
+  font-weight: 800;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.market-trend__summary strong.positive {
+  color: #178b70;
+}
+
+.market-trend__summary strong.negative {
+  color: #c35b5b;
+}
+
+/* Empty state */
+
+.market-trend__empty {
+  padding: 35px 18px;
+  color: #8694a6;
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: 14px;
+  text-align: center;
+  font-size: var(--font-size-base, 1.125rem);
+  line-height: 1.8;
+}
+
+/* Disclaimer */
+
+.market-trend__disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2, 8px);
+  margin-top: 14px;
+  padding: 13px 15px;
+  color: #8b754b;
+  background: #fbf6e9;
+  border: 1px solid #eee3c8;
+  border-radius: 10px;
+  font-size: var(--font-size-xs, 1rem);
+  line-height: 1.9;
+}
+
+.market-trend__disclaimer span {
+  flex: 0 0 auto;
+  font-size: 1.125rem;
+}
+
+/* Dark mode */
+
+:host-context(.dark) .market-trend {
+  background: #101d32;
+}
+
+:host-context(.dark) .market-trend__title {
+  color: #f1f5fa;
+}
+
+:host-context(.dark) .market-trend__title span {
+  color: #e2c477;
+}
+
+:host-context(.dark) .market-trend__description,
+:host-context(.dark) .market-trend__controls-label {
+  color: #a9b8cb;
+}
+
+:host-context(.dark) .market-trend__eyebrow {
+  color: #e5cd8c;
+  background: rgba(215, 180, 93, 0.10);
+  border-color: rgba(215, 180, 93, 0.19);
+}
+
+:host-context(.dark) .market-trend__demo-badge,
+:host-context(.dark) .market-trend__period {
+  color: #e8cc8a;
+  background: rgba(215, 180, 93, 0.10);
+  border-color: rgba(215, 180, 93, 0.17);
+}
+
+:host-context(.dark) .market-trend__karat-button {
+  color: #bfccdc;
+  background: #192a42;
+  border-color: #344761;
+}
+
+:host-context(.dark) .market-trend__karat-button.active {
+  color: #172a43;
+  background: #e3c477;
+  border-color: #e3c477;
+}
+
+:host-context(.dark) .trend-stat,
+:host-context(.dark) .market-trend__chart-panel,
+:host-context(.dark) .market-trend__empty {
+  background: #192a42;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+:host-context(.dark) .trend-stat__top,
+:host-context(.dark) .trend-stat__footer,
+:host-context(.dark) .market-trend__chart-header p,
+:host-context(.dark) .market-trend__chart-axis,
+:host-context(.dark) .market-trend__summary-label {
+  color: #a5b5c9;
+}
+
+:host-context(.dark) .trend-stat__value,
+:host-context(.dark) .market-trend__chart-header h3,
+:host-context(.dark) .market-trend__summary strong {
+  color: #f0d68f;
+}
+
+:host-context(.dark) .trend-stat__value--green,
+:host-context(.dark) .market-trend__summary strong.positive {
+  color: #62c9a9;
+}
+
+:host-context(.dark) .trend-stat__value--red,
+:host-context(.dark) .market-trend__summary strong.negative {
+  color: #f28e8e;
+}
+
+:host-context(.dark) .market-trend__grid line {
+  stroke: #35465c;
+}
+
+:host-context(.dark) .market-trend__summary {
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+:host-context(.dark) .market-trend__disclaimer {
+  color: #e5ce91;
+  background: rgba(215, 180, 93, 0.08);
+  border-color: rgba(215, 180, 93, 0.16);
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .market-trend__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trend-stat:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .market-trend {
+    padding: var(--section-space-block, 28px) 0;
+  }
+
+  .market-trend__stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trend-stat:last-child {
+    grid-column: auto;
+  }
+
+  .market-trend__summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .market-trend__title {
+    font-size: clamp(1.75rem, 7vw, 2rem);
+  }
+
+  .market-trend__description {
+    font-size: var(--font-size-sm, 1rem);
+  }
+
+  .market-trend__controls {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .market-trend__chart-panel {
+    padding: 16px 12px;
+    border-radius: 14px;
+  }
+
+  .market-trend__svg {
+    height: 210px;
+  }
+
+  .market-trend__chart-header h3 {
+    font-size: var(--font-size-base, 1.125rem);
+  }
+
+  .market-trend__chart-axis {
+    font-size: var(--font-size-xs, 1rem);
+  }
+
+  .market-trend__karat-button {
+    min-width: 56px;
+    padding-inline: 12px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .market-trend__karat-button {
+    transition: none;
+  }
+
+  .market-trend__karat-button:hover {
+    transform: none;
+  }
+}

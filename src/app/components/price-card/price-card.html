@@ -1,6 +1,30 @@
 
-<div class="bg-white rounded-lg shadow-sm p-4 text-center border-t-2 border-yellow-500 hover:shadow-md transition">
-  <h3 class="text-lg font-bold text-gray-800 mb-1">{{ karat }}</h3>
-  <p class="text-2xl font-extrabold text-yellow-600">{{ price }}</p>
-  <p class="text-xs text-gray-500 mt-1">{{ unit }}</p>
-</div>
+<article class="price-card">
+
+  <div class="price-card__header">
+    <span class="price-card__label">عيار الذهب</span>
+
+    <span class="price-card__badge">
+      {{ karat }}
+    </span>
+  </div>
+
+  <div class="price-card__content">
+
+    <p class="price-card__caption">
+      سعر الجرام الواحد
+    </p>
+
+    <p class="price-card__price">
+      {{ price }}
+    </p>
+
+  </div>
+
+  <div class="price-card__footer">
+    <span class="price-card__unit">
+      {{ unit }}
+    </span>
+  </div>
+
+</article>

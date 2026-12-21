@@ -1,18 +1,464 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+/* =========================================
+   1. Design System
+========================================= */
 
-body {
+:root {
   font-family: 'Tajawal', sans-serif;
+
+  /* Brand colors */
+  --gold-primary: #b18a3e;
+  --gold-light: #e4c477;
+  --gold-soft: #f8f0dd;
+
+  --navy-primary: #172a43;
+  --navy-secondary: #203650;
+  --navy-dark: #101d32;
+
+  --teal-primary: #178b77;
+
+  /* Default theme */
+  --background-light: #f4f6f9;
+  --surface-light: #ffffff;
+
+  --text-primary: #172a43;
+  --text-secondary: #748196;
+
+  --border-light: #e8edf3;
+
+  /* Accessibility semantic colors */
+  --accessibility-focus: #b18a3e;
+  --accessibility-selection-bg: #ead69f;
+  --accessibility-selection-text: #172a43;
+  --accessibility-scroll-track: #eef0f3;
+  --accessibility-scroll-thumb: #c6ad76;
+
+  /* Eye comfort */
+  --eye-comfort-alpha: 0;
+  --eye-comfort-dark-alpha: 0;
+
+  --font-main: 'Tajawal', sans-serif;
+
+  /* Typography - clearer and larger scale */
+  --font-size-xs: 0.9375rem;
+  --font-size-sm: 1rem;
+  --font-size-base: 1.0625rem;
+  --font-size-lg: 1.3125rem;
+  --font-size-xl: 1.5625rem;
+  --font-size-2xl: 1.8125rem;
+  --font-size-3xl: 2.0625rem;
+  --font-size-4xl: 2.25rem;
+
+  /* Font weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Line heights */
+  --line-height-tight: 1.35;
+  --line-height-normal: 1.6;
+  --line-height-relaxed: 1.7;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5625rem;
+  --space-3: 0.875rem;
+  --space-4: 1.125rem;
+  --space-5: 1.375rem;
+  --space-6: 1.625rem;
+  --space-8: 2.125rem;
+  --space-10: 2.625rem;
+  --space-12: 3.125rem;
+
+  /* Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.125rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(16, 29, 53, 0.05);
+  --shadow-md: 0 5px 18px rgba(16, 29, 53, 0.08);
+  --shadow-lg: 0 12px 28px rgba(16, 29, 53, 0.12);
+
+  /* =========================================
+     Layout System
+  ========================================= */
+
+  /* Shared content width */
+  --content-max-width: 1280px;
+
+  /* Wider page gutters */
+  --page-gutter: clamp(18px, 3vw, 32px);
+
+  /* More comfortable section spacing */
+  --section-space-block: clamp(40px, 4.5vw, 60px);
+
+  /* Component and card spacing */
+  --component-gap: 18px;
+  --card-gap: 20px;
+
+  /* Card inner spacing */
+  --card-padding: clamp(22px, 2.2vw, 30px);
+
+  /* Interactive element dimensions */
+  --control-height: 56px;
+  --button-height: 52px;
+  --touch-target-min: 44px;
+
+  /* Shared container width */
+  --container-width: min(
+    var(--content-max-width),
+    calc(100% - (var(--page-gutter) * 2))
+  );
 }
 
-/* حل مشكلة الـ Sticky Header مع روابط التنقل */
+/* =========================================
+   2. Base Styles
+========================================= */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+
+  font-family: var(--font-main);
+  font-size: calc(16px * var(--accessibility-font-scale, 1));
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  font-family: var(--font-main);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-relaxed);
+
+  color: var(--text-primary);
+  background-color: var(--background-light);
+
+  overflow-x: hidden;
+}
+
+/* =========================================
+   3. Typography
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-main);
+  color: inherit;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+h1 {
+  font-size: var(--font-size-4xl);
+}
+
+h2 {
+  font-size: var(--font-size-3xl);
+}
+
+h3 {
+  font-size: var(--font-size-2xl);
+}
+
+h4 {
+  font-size: var(--font-size-xl);
+}
+
+h5 {
+  font-size: var(--font-size-lg);
+}
+
+h6 {
+  font-size: var(--font-size-base);
+}
+
+p {
+  font-family: var(--font-main);
+  font-size: inherit;
+  line-height: var(--line-height-relaxed);
+}
+
+small {
+  font-size: var(--font-size-xs);
+}
+
+/* =========================================
+   4. Interactive Elements
+========================================= */
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-main);
+  font-size: var(--font-size-base);
+}
+
+input,
+select,
+textarea {
+  line-height: var(--line-height-normal);
+}
+
+button {
+  line-height: var(--line-height-normal);
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  max-width: 100%;
+}
+
+svg {
+  vertical-align: middle;
+}
+
+/* =========================================
+   5. Accessibility - General
+========================================= */
+
 section[id] {
   scroll-margin-top: 80px;
 }
 
-html {
-  scroll-behavior: smooth;
+:focus-visible {
+  outline: 2px solid var(--accessibility-focus);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--accessibility-selection-text);
+  background: var(--accessibility-selection-bg);
+}
+
+/* =========================================
+   6. Scrollbar
+========================================= */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--accessibility-scroll-thumb)
+    var(--accessibility-scroll-track);
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--accessibility-scroll-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--accessibility-scroll-thumb);
+  border-radius: 20px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-primary);
+}
+
+/* =========================================
+   7. Dark Mode
+========================================= */
+
+html.dark {
+  color-scheme: dark;
+
+  --background-light: #101d32;
+  --surface-light: #192a42;
+
+  --text-primary: #f1f5fa;
+  --text-secondary: #a9b8cb;
+
+  --border-light: #344761;
+
+  --accessibility-focus: #e4c477;
+  --accessibility-selection-bg: #675b43;
+  --accessibility-selection-text: #ffffff;
+
+  --accessibility-scroll-track: #192a42;
+  --accessibility-scroll-thumb: #675b43;
+
+  background: var(--background-light);
+}
+
+html.dark body {
+  color: var(--text-primary);
+  background-color: var(--background-light);
+}
+
+/* =========================================
+   8. Full Screen Eye Comfort Filter
+========================================= */
+
+html.accessibility-comfortable-colors::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+
+  background: rgb(255, 170, 75);
+  opacity: var(--eye-comfort-alpha, 0);
+
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+/* Dark mode uses a slightly softer filter */
+
+html.dark.accessibility-comfortable-colors::after {
+  background: rgb(255, 175, 95);
+  opacity: var(--eye-comfort-dark-alpha, 0);
+}
+
+/* =========================================
+   9. High Contrast
+========================================= */
+
+html.accessibility-high-contrast {
+  --accessibility-focus: #003fcc;
+  --accessibility-selection-bg: #003fcc;
+  --accessibility-selection-text: #ffffff;
+}
+
+html.dark.accessibility-high-contrast {
+  --accessibility-focus: #ffff00;
+  --accessibility-selection-bg: #ffff00;
+  --accessibility-selection-text: #000000;
+}
+
+html.accessibility-high-contrast :focus-visible {
+  outline-width: 3px;
+  outline-offset: 3px;
+  outline-style: solid;
+}
+
+html.accessibility-high-contrast button:focus-visible,
+html.accessibility-high-contrast a:focus-visible,
+html.accessibility-high-contrast input:focus-visible,
+html.accessibility-high-contrast select:focus-visible,
+html.accessibility-high-contrast textarea:focus-visible {
+  outline-width: 3px;
+}
+
+/* =========================================
+   10. Comfortable Focus
+========================================= */
+
+html.accessibility-comfortable-colors :focus-visible {
+  outline-width: 3px;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   11. Responsive Layout
+========================================= */
+
+/* Tablet and small desktop */
+@media (max-width: 1024px) {
+  :root {
+    --page-gutter: 20px;
+    --section-space-block: 40px;
+    --component-gap: 16px;
+    --card-gap: 18px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  :root {
+    --page-gutter: 16px;
+    --section-space-block: 36px;
+    --component-gap: 14px;
+    --card-gap: 16px;
+
+    --font-size-xs: 0.9375rem;
+    --font-size-sm: 1rem;
+    --font-size-base: 1.0625rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.4375rem;
+    --font-size-2xl: 1.625rem;
+    --font-size-3xl: 1.8125rem;
+    --font-size-4xl: 2rem;
+
+    --card-padding: 20px;
+    --control-height: 54px;
+    --button-height: 50px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  :root {
+    --page-gutter: 16px;
+    --section-space-block: 32px;
+    --component-gap: 14px;
+    --card-gap: 14px;
+
+    --font-size-xs: 0.9375rem;
+    --font-size-sm: 1rem;
+    --font-size-base: 1.0625rem;
+    --font-size-lg: 1.1875rem;
+    --font-size-xl: 1.3125rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.6875rem;
+    --font-size-4xl: 1.875rem;
+
+    --card-padding: 18px;
+    --control-height: 52px;
+    --button-height: 48px;
+  }
+}
+
+/* =========================================
+   12. System Reduced Motion
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

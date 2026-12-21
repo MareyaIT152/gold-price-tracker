@@ -1,21 +1,19 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Footer } from './footer';
 
-describe('Footer', () => {
-  let component: Footer;
-  let fixture: ComponentFixture<Footer>;
+import { TestBed } from '@angular/core/testing';
+import { FooterComponent } from './footer';
 
+describe('FooterComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Footer],
+      imports: [FooterComponent]
     }).compileComponents();
-
-    fixture = TestBed.createComponent(Footer);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    const fixture = TestBed.createComponent(FooterComponent);
+
+    expect(fixture.componentInstance).toBeTruthy();
+
+    fixture.destroy();
   });
 });

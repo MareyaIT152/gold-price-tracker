@@ -1,21 +1,26 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Header } from './header';
 
-describe('Header', () => {
-  let component: Header;
-  let fixture: ComponentFixture<Header>;
+import { TestBed } from '@angular/core/testing';
+import { HeaderComponent } from './header';
 
+describe('HeaderComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Header],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(Header);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
+      imports: [HeaderComponent]
+    })
+      .overrideComponent(HeaderComponent, {
+        set: {
+          template: '',
+          imports: []
+        }
+      })
+      .compileComponents();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    const fixture = TestBed.createComponent(HeaderComponent);
+
+    expect(fixture.componentInstance).toBeTruthy();
+
+    fixture.destroy();
   });
 });

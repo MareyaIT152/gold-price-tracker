@@ -1,21 +1,19 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { PriceCard } from './price-card';
 
-describe('PriceCard', () => {
-  let component: PriceCard;
-  let fixture: ComponentFixture<PriceCard>;
+import { TestBed } from '@angular/core/testing';
+import { PriceCardComponent } from './price-card';
 
+describe('PriceCardComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PriceCard],
+      imports: [PriceCardComponent]
     }).compileComponents();
-
-    fixture = TestBed.createComponent(PriceCard);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    const fixture = TestBed.createComponent(PriceCardComponent);
+
+    expect(fixture.componentInstance).toBeTruthy();
+
+    fixture.destroy();
   });
 });

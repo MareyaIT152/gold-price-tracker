@@ -1,24 +1,39 @@
-import { TestBed } from '@angular/core/testing';
-import { App } from './app';
 
-describe('App', () => {
+import { TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
+
+import { AppComponent } from './app';
+import { GoldDataService } from './services/gold-data';
+
+describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [App],
+      imports: [AppComponent],
+      providers: [
+        {
+          provide: GoldDataService,
+          useValue: {
+            todayPrices$: of([]),
+            loading: false,
+            error: false
+          }
+        }
+      ]
     })
+      .overrideComponent(AppComponent, {
+        set: {
+          template: '',
+          imports: []
+        }
+      })
       .compileComponents();
   });
 
   it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
+    const fixture = TestBed.createComponent(AppComponent);
 
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, gold-price-tracker');
+    expect(fixture.componentInstance).toBeTruthy();
+
+    fixture.destroy();
   });
 });

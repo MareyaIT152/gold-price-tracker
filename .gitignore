@@ -1,17 +1,42 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
-# Compiled output
+# ==============================
+# Angular build files
+# ==============================
 /dist
 /tmp
 /out-tsc
 /bazel-out
-
-# Node
 /node_modules
+/.angular/cache
+/angular/
+
+# ==============================
+# Node.js
+# ==============================
 npm-debug.log
 yarn-error.log
 
+# ==============================
+# .NET build files
+# ==============================
+**/bin/
+**/obj/
+
+# ==============================
+# Local settings
+# ==============================
+**/appsettings.Development.json
+**/Properties/launchSettings.json
+
+# ==============================
+# Backup files
+# ==============================
+*.bak
+*.backup
+
+# ==============================
 # IDEs and editors
+# ==============================
 .idea/
 .project
 .classpath
@@ -29,9 +54,10 @@ yarn-error.log
 !.vscode/mcp.json
 .history/*
 
+# ==============================
 # Miscellaneous
-/.angular/cache
-.sass-cache/
+# ==============================
+/.sass-cache/
 /connect.lock
 /coverage
 /libpeerconnection.log
@@ -39,6 +65,13 @@ testem.log
 /typings
 __screenshots__/
 
+# ==============================
 # System files
+# ==============================
 .DS_Store
 Thumbs.db
+
+# ==============================
+# Temporary projects
+# ==============================
+/FirstWebApp/

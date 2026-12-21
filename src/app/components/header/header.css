@@ -1,0 +1,243 @@
+
+.site-header {
+  background: #101d35;
+  color: #ffffff;
+  direction: rtl;
+  width: 100%;
+}
+
+/* HEADER CONTAINER */
+
+.header-container {
+  width: min(100%, var(--content-max-width, 1320px));
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--component-gap, 20px);
+  padding-inline: var(--page-gutter, 24px);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/* LOGO */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: #101d32;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  color: #ffffff;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-normal);
+}
+
+/* NAVIGATION */
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 1.6vw, 24px);
+  min-width: 0;
+}
+
+.main-nav a {
+  color: #e5edf7;
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-normal);
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+  color: #49c6b2;
+}
+
+/* HEADER ACTIONS */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* DARK MODE BUTTON */
+
+.theme-toggle {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+
+  font-size: var(--font-size-xl);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  background: #2475c8;
+}
+
+.theme-toggle:focus-visible,
+.main-nav a:focus-visible,
+.brand:focus-visible {
+  outline: 2px solid #49c6b2;
+  outline-offset: 4px;
+}
+
+/* HEADER ACCENT */
+
+.header-accent {
+  height: 3px;
+  background: #101d32;
+}
+
+/* DARK MODE */
+
+:host-context(.dark) .site-header {
+  background: #0b1426;
+}
+
+:host-context(.dark) .brand-name {
+  color: #e6bd62;
+}
+
+:host-context(.dark) .brand-icon {
+  background: #101d32;
+}
+
+:host-context(.dark) .main-nav a {
+  color: #e6bd62;
+}
+
+:host-context(.dark) .main-nav a:hover {
+  color: #ffffff;
+}
+
+:host-context(.dark) .theme-toggle {
+  color: #e6bd62;
+  border-color: #c69b3c;
+}
+
+:host-context(.dark) .theme-toggle:hover {
+  background: #c69b3c;
+  color: #101d35;
+}
+
+:host-context(.dark) .header-accent {
+  background: #101d32;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .header-container {
+    gap: 16px;
+  }
+
+  .main-nav {
+    gap: 14px;
+  }
+}
+
+/* MOBILE HEADER */
+
+@media (max-width: 640px) {
+  .header-container {
+    width: 100%;
+    min-height: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px var(--page-gutter, 16px);
+  }
+
+  .brand {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .brand-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .main-nav {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    padding: 4px 0;
+  }
+
+  .main-nav a {
+    font-size: var(--font-size-sm);
+  }
+
+  .header-actions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 2px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .main-nav {
+    gap: 10px 14px;
+  }
+
+  .main-nav a {
+    font-size: var(--font-size-xs);
+  }
+
+  .brand-name {
+    font-size: var(--font-size-base);
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .main-nav a,
+  .theme-toggle {
+    transition: none;
+  }
+}

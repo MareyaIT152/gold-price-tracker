@@ -1,0 +1,306 @@
+
+<!-- Accessibility Button -->
+<button
+  #openButton
+  type="button"
+  class="accessibility-trigger"
+  (click)="openModal()"
+  aria-label="فتح إعدادات إمكانية الوصول"
+  aria-haspopup="dialog"
+  [attr.aria-expanded]="isOpen">
+
+  <span class="accessibility-trigger__icon" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      width="28"
+      height="28"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="m12 3 1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3Z"></path>
+      <path d="M5 3v4"></path>
+      <path d="M3 5h4"></path>
+      <path d="M19 17v4"></path>
+      <path d="M17 19h4"></path>
+    </svg>
+  </span>
+
+  <span class="accessibility-trigger__text">إمكانية الوصول</span>
+</button>
+
+<!-- Accessibility Modal -->
+<div
+  *ngIf="isOpen"
+  class="accessibility-overlay"
+  (click)="closeModal()">
+
+  <section
+    #dialog
+    class="accessibility-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="accessibility-title"
+    aria-describedby="accessibility-description"
+    tabindex="-1"
+    (click)="$event.stopPropagation()"
+    (keydown)="onDialogKeydown($event)">
+
+    <!-- Header -->
+    <div class="accessibility-header">
+      <div class="accessibility-header__title">
+
+        <div class="accessibility-header__icon" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width="30"
+            height="30"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="m12 3 1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3Z"></path>
+            <path d="M5 3v4"></path>
+            <path d="M3 5h4"></path>
+            <path d="M19 17v4"></path>
+            <path d="M17 19h4"></path>
+          </svg>
+        </div>
+
+        <div>
+          <h2 id="accessibility-title">إمكانية الوصول</h2>
+          <p id="accessibility-description">
+            خصص طريقة عرض الموقع بما يناسب احتياجاتك.
+          </p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="accessibility-close"
+        (click)="closeModal()"
+        aria-label="إغلاق إعدادات إمكانية الوصول">
+        ×
+      </button>
+    </div>
+
+    <!-- Content -->
+    <div class="accessibility-content">
+
+      <!-- Font Size -->
+      <section class="accessibility-section">
+        <div class="accessibility-section__heading">
+          <span class="section-icon" aria-hidden="true">A</span>
+
+          <div>
+            <h3>حجم النص</h3>
+            <p>تحكم في حجم الكتابة داخل الموقع.</p>
+          </div>
+        </div>
+
+        <div class="font-controls">
+          <button
+            type="button"
+            class="setting-button"
+            (click)="setFontScale(settings.fontScale - 10)"
+            [disabled]="settings.fontScale <= 50"
+            aria-label="تصغير حجم النص">
+            −
+          </button>
+
+          <span class="font-scale" aria-live="polite">
+            {{ settings.fontScale }}%
+          </span>
+
+          <button
+            type="button"
+            class="setting-button"
+            (click)="setFontScale(settings.fontScale + 10)"
+            [disabled]="settings.fontScale >= 200"
+            aria-label="تكبير حجم النص">
+            +
+          </button>
+        </div>
+
+        <p class="setting-hint">
+          يمكنك اختيار حجم من 50% إلى 200%.
+        </p>
+      </section>
+
+      <!-- Contrast and Eye Comfort -->
+      <section class="accessibility-section">
+
+        <div class="accessibility-section__heading">
+          <span class="section-icon" aria-hidden="true">◐</span>
+
+          <div>
+            <h3>الألوان والتباين</h3>
+            <p>اختر نمط الألوان المناسب لراحة عينيك.</p>
+          </div>
+        </div>
+
+        <div class="option-grid">
+
+          <button
+            type="button"
+            class="option-button"
+            [class.active]="settings.contrastMode === 'default'"
+            [attr.aria-pressed]="settings.contrastMode === 'default'"
+            (click)="setContrast('default')">
+
+            <span class="option-preview option-preview--default"></span>
+            <span>التباين الافتراضي</span>
+          </button>
+
+          <button
+            type="button"
+            class="option-button"
+            [class.active]="settings.contrastMode === 'high'"
+            [attr.aria-pressed]="settings.contrastMode === 'high'"
+            (click)="setContrast('high')">
+
+            <span class="option-preview option-preview--high"></span>
+            <span>تباين عالٍ</span>
+          </button>
+
+          <button
+            type="button"
+            class="option-button"
+            [class.active]="settings.contrastMode === 'comfortable'"
+            [attr.aria-pressed]="settings.contrastMode === 'comfortable'"
+            (click)="setContrast('comfortable')">
+
+            <span class="option-preview option-preview--comfortable"></span>
+            <span>ألوان مريحة</span>
+          </button>
+
+        </div>
+
+        <!-- Eye Comfort Intensity -->
+        <div
+          class="eye-comfort-control"
+          *ngIf="settings.contrastMode === 'comfortable'">
+
+          <div class="eye-comfort-control__header">
+            <div>
+              <h4>درجة دفء الخلفية</h4>
+              <p>
+                تحكم في شدة اللون الدافئ للخلفية دون تغيير ألوان البطاقات والأسعار.
+              </p>
+            </div>
+
+            <span
+              class="eye-comfort-value"
+              aria-live="polite">
+              {{ settings.eyeComfortIntensity }}%
+            </span>
+          </div>
+
+          <input
+            type="range"
+            class="eye-comfort-slider"
+            min="0"
+            max="100"
+            step="5"
+            [value]="settings.eyeComfortIntensity"
+            (input)="setEyeComfortIntensity($any($event.target).value)"
+            aria-label="درجة دفء خلفية الموقع"
+            [attr.aria-valuetext]="settings.eyeComfortIntensity + ' بالمئة'">
+
+          <div class="eye-comfort-scale">
+            <span>بدون تأثير</span>
+            <span>خفيف</span>
+            <span>متوسط</span>
+            <span>قوي</span>
+          </div>
+
+          <p class="setting-hint">
+            عند اختيار 0% تعود الخلفية إلى لونها الأصلي.
+          </p>
+
+        </div>
+
+      </section>
+
+      <!-- Voice -->
+      <section class="accessibility-section">
+
+        <div class="accessibility-section__heading">
+          <span class="section-icon" aria-hidden="true">♫</span>
+
+          <div>
+            <h3>القراءة الصوتية</h3>
+            <p>إعداد ميزة قراءة النصوص والعناصر صوتيًا.</p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="toggle-setting"
+          role="switch"
+          [attr.aria-checked]="settings.voiceEnabled"
+          (click)="toggleVoice()">
+
+          <span>تفعيل القراءة الصوتية</span>
+
+          <span
+            class="toggle-switch"
+            [class.enabled]="settings.voiceEnabled"
+            aria-hidden="true">
+
+            <span></span>
+          </span>
+
+        </button>
+
+        <p class="setting-hint">
+          يمكنك تفعيل القراءة الصوتية أو إيقافها في أي وقت.
+        </p>
+
+      </section>
+
+      <!-- Additional Settings -->
+      <section class="accessibility-section">
+
+        <div class="accessibility-section__heading">
+          <span class="section-icon" aria-hidden="true">⚙</span>
+
+          <div>
+            <h3>إعدادات إضافية</h3>
+            <p>إعادة جميع خيارات إمكانية الوصول إلى الوضع الافتراضي.</p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="reset-button"
+          (click)="resetSettings()">
+
+          إعادة الإعدادات الافتراضية
+
+        </button>
+
+      </section>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="accessibility-footer">
+
+      <span>إعداداتك تحفظ تلقائيًا.</span>
+
+      <button
+        type="button"
+        class="done-button"
+        (click)="closeModal()">
+
+        تم
+
+      </button>
+
+    </div>
+
+  </section>
+</div>
